@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatFlow — Redirecting</title>
+  <meta name="description" content="ChatFlow — Real-time private messaging app." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { overflow: hidden; }
+  </style>
+</head>
+<body>
+
+  <!-- Page loader shown while auth state resolves -->
+  <div id="page-loader" role="status" aria-live="polite" aria-label="Loading ChatFlow">
+    <div class="loader-logo">
+      <span>💬</span>
+      <span>ChatFlow</span>
+      <div class="spinner spinner-primary"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    /**
+     * index.html — Entry point
+     *
+     * Checks Firebase auth state and redirects:
+     *  - Authenticated → chat.html
+     *  - Not authenticated → login.html
+     */
+    import { auth } from './js/firebase-config.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getSavedTheme, applyTheme } from './js/theme.js';
+
+    // Apply saved theme immediately to prevent flash
+    applyTheme(getSavedTheme());
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        window.location.replace('/chat.html');
+      } else {
+        window.location.replace('/login.html');
+      }
+    });
+  </script>
+</body>
+</html>

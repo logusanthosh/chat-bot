@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatFlow — Messages</title>
+  <meta name="description" content="ChatFlow — real-time private messaging." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- ChatFlow Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CHAT APPLICATION SHELL
+       ═══════════════════════════════════════════════════════ -->
+  <div class="chat-app" id="chat-app">
+
+    <!-- ── Navbar ────────────────────────────────────────── -->
+    <nav class="chat-navbar" role="navigation" aria-label="ChatFlow main navigation">
+
+      <!-- Brand -->
+      <a href="/index.html" class="navbar-brand" aria-label="ChatFlow home">
+        <div class="navbar-brand-icon" aria-hidden="true">💬</div>
+        <span>ChatFlow</span>
+      </a>
+
+      <div class="navbar-spacer"></div>
+
+      <!-- Theme Toggle -->
+      <button
+        id="theme-toggle"
+        class="navbar-icon-btn"
+        aria-label="Toggle dark/light mode"
+        title="Toggle theme"
+      >🌙</button>
+
+      <!-- Profile Dropdown -->
+      <div class="dropdown">
+        <button
+          class="navbar-profile dropdown-toggle"
+          type="button"
+          id="profile-dropdown-btn"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+          aria-label="Profile menu"
+        >
+          <img
+            id="navbar-avatar"
+            class="avatar avatar-sm"
+            src=""
+            alt="Your avatar"
+          />
+          <span class="navbar-profile-name" id="navbar-username">Loading…</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" style="margin-left:2px;opacity:.6">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-cf" aria-labelledby="profile-dropdown-btn">
+          <li>
+            <div style="padding:10px 14px;border-bottom:1px solid var(--border);">
+              <div style="font-size:var(--font-size-sm);font-weight:600;color:var(--text-primary)" id="dropdown-username">—</div>
+              <div style="font-size:var(--font-size-xs);color:var(--text-muted)" id="dropdown-email">—</div>
+            </div>
+          </li>
+          <li>
+            <button
+              id="logout-btn"
+              class="dropdown-item-cf danger"
+              type="button"
+              aria-label="Logout of ChatFlow"
+            >
+              <span aria-hidden="true">🚪</span>
+              Logout
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ── Body (Sidebar + Chat Area) ────────────────────── -->
+    <div class="chat-body">
+
+      <!-- ── Sidebar ──────────────────────────────────────── -->
+      <aside id="chat-sidebar" class="chat-sidebar" aria-label="Contacts sidebar">
+
+        <div class="sidebar-header">
+          <h2 class="sidebar-title">Messages</h2>
+
+          <!-- Search -->
+          <div class="search-wrapper">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="user-search"
+              class="search-input"
+              placeholder="Search people…"
+              aria-label="Search contacts"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- User List -->
+        <div
+          id="user-list"
+          class="user-list"
+          role="list"
+          aria-label="Contacts list"
+          aria-live="polite"
+        >
+          <!-- Populated by users.js -->
+        </div>
+
+      </aside>
+
+      <!-- ── Chat Area ──────────────────────────────────────── -->
+      <main id="chat-area" class="chat-area" role="main" aria-label="Chat conversation">
+
+        <!-- ── Empty State (no user selected) ─────────────── -->
+        <div id="chat-empty-state" class="chat-empty-state" aria-label="No conversation selected">
+          <div class="empty-icon" aria-hidden="true">💬</div>
+          <h3>Select someone to start chatting</h3>
+          <p>Choose a person from your contacts on the left.</p>
+        </div>
+
+        <!-- ── Active Conversation ─────────────────────────── -->
+        <div id="chat-conversation" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+
+          <!-- Chat Header -->
+          <header class="chat-header" aria-label="Conversation header">
+
+            <!-- Back button (mobile) -->
+            <button
+              id="back-btn"
+              class="chat-header-back"
+              type="button"
+              aria-label="Back to contacts list"
+              title="Back"
+            >←</button>
+
+            <!-- Avatar -->
+            <img
+              id="chat-header-avatar"
+              class="avatar avatar-md"
+              src=""
+              alt="Contact avatar"
+            />
+
+            <!-- Name + Status -->
+            <div class="chat-header-info">
+              <div class="chat-header-name" id="chat-header-name" aria-label="Contact name">—</div>
+              <div class="chat-header-status" id="chat-header-status" aria-label="Contact status" aria-live="polite">
+                <span class="status-dot offline" id="chat-header-status-dot" aria-hidden="true"></span>
+                <span class="status-text">Offline</span>
+              </div>
+            </div>
+
+          </header>
+
+          <!-- Messages Container -->
+          <section
+            id="messages-container"
+            class="messages-container"
+            aria-label="Messages"
+            aria-live="polite"
+            aria-relevant="additions"
+          >
+            <!-- Messages rendered by chat.js -->
+          </section>
+
+          <!-- Typing Indicator -->
+          <div
+            id="typing-indicator"
+            class="typing-indicator"
+            aria-live="polite"
+            aria-label="Typing status"
+            style="visibility:hidden;"
+          >
+            <!-- Populated by typing.js -->
+          </div>
+
+          <!-- Message Input -->
+          <div class="message-input-area" role="form" aria-label="Send a message">
+            <div class="message-input-wrapper">
+              <textarea
+                id="message-input"
+                class="message-input"
+                placeholder="Type a message…"
+                rows="1"
+                aria-label="Message text"
+                aria-multiline="true"
+                autocomplete="off"
+                spellcheck="true"
+              ></textarea>
+            </div>
+            <button
+              id="send-btn"
+              type="button"
+              class="send-btn"
+              aria-label="Send message"
+              title="Send (Enter)"
+            >
+              <!-- Send icon SVG -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+        </div><!-- /chat-conversation -->
+
+      </main><!-- /chat-area -->
+
+    </div><!-- /chat-body -->
+
+  </div><!-- /chat-app -->
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Chat application entry point -->
+  <script type="module" src="js/chat.js"></script>
+
+  <!-- Populate dropdown profile info after auth resolves -->
+  <script type="module">
+    import { observeAuthState } from './js/auth.js';
+
+    observeAuthState((user) => {
+      if (!user) return;
+      const nameEl  = document.getElementById('dropdown-username');
+      const emailEl = document.getElementById('dropdown-email');
+      if (nameEl)  nameEl.textContent  = user.displayName || 'Anonymous';
+      if (emailEl) emailEl.textContent = user.email || '';
+    });
+  </script>
+
+</body>
+</html>
